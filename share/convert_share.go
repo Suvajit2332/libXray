@@ -34,7 +34,7 @@ func ConvertShareLinksToXrayJson(links, secretKey string) (json.RawMessage, erro
 		return nil, ErrAgePlaintextUnsupported
 	}
 	// Builder errors can contain credentials or whole source values.
-	return nil, errors.New("no valid outbound found")
+	return nil, err
 }
 
 func parseShareCandidates(links string, allowBase64 bool) (*conf.Config, error) {
