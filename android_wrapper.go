@@ -37,6 +37,7 @@ type ProcessFinder interface {
 }
 
 func RegisterDialerController(controller DialerController) {
+	setDnsttProtectController(controller)
 	c.RegisterDialerController(func(fd uintptr) bool {
 		return controller.ProtectFd(int(fd))
 	})

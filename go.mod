@@ -66,4 +66,7 @@ require (
 	gvisor.dev/gvisor v0.0.0-20261108131121-975fb172241c // indirect
 	layeh.com/gopher-luar v1.0.11 // indirect
 	lukechampine.com/blake3 v1.4.1 // indirect
+	www.bamsoftware.com/git/dnstt.git v0.0.0
 )
+
+replace www.bamsoftware.com/git/dnstt.git => ./third_party/dnstt

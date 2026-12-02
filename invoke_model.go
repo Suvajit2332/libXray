@@ -22,12 +22,21 @@ const (
 	LibXrayMethodStopXray                    LibXrayMethod = "stopXray"
 	LibXrayMethodXrayVersion                 LibXrayMethod = "xrayVersion"
 	LibXrayMethodGetXrayState                LibXrayMethod = "getXrayState"
+	LibXrayMethodStartDnstt                  LibXrayMethod = "startDnstt"
+	LibXrayMethodStopDnstt                   LibXrayMethod = "stopDnstt"
 )
 
 type LibXrayInvokeRequest struct {
 	APIVersion int             `json:"apiVersion,omitempty"`
 	Method     LibXrayMethod   `json:"method,omitempty"`
 	Payload    json.RawMessage `json:"payload,omitempty"`
+}
+
+type DnsttStartRequest struct {
+	DNSServer    string `json:"dnsServer"`
+	TunnelDomain string `json:"tunnelDomain"`
+	PublicKey    string `json:"publicKey"`
+	ListenAddr   string `json:"listenAddress"`
 }
 
 type GetFreePortsRequest struct {

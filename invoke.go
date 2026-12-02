@@ -55,6 +55,14 @@ func Invoke(requestJSON string) string {
 		return invokeRunXray(request.Payload)
 	case LibXrayMethodStopXray:
 		return encodeInvokeNoDataResponse(xray.StopXray())
+	case LibXrayMethodStartDnstt:
+		req, err := decodePayload[DnsttStartRequest](request.Payload)
+		if err != nil {
+			return encodeInvokeResponse(nil, err)
+		}
+		return encodeInvokeNoDataResponse(startDnstt(req))
+	case LibXrayMethodStopDnstt:
+		return encodeInvokeNoDataResponse(stopDnstt())
 	case LibXrayMethodXrayVersion:
 		return encodeInvokeResponse(&XrayVersionResponse{Version: xray.XrayVersion()}, nil)
 	case LibXrayMethodGetXrayState:
